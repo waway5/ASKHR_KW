@@ -7,6 +7,7 @@ import {
 } from "@askhr-kw/ai";
 import { PrismaClient, Prisma } from "@prisma/client";
 
+//development 
 const prisma = new PrismaClient();
 
 interface ChatContext {
