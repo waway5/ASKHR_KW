@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Employee {
+  id         String   @id @default(cuid())
+  email      String   @unique
+  name      String
+  department String
+  role      String   @default("employee")
+  password  String
+  createdAt DateTime @default(now())
+
+  leaveRequests LeaveRequest[]
+  conversations Conversation[]
+  supportTickets SupportTicket[]
+}
+
+model LeaveRequest {
+  id          String   @id @default(cuid())
+  employeeId String
+  type       String
+  startDate  DateTime
+  endDate    DateTime
+  status     String   @default("pending")
+  reason     String?
+  createdAt  DateTime @default(now())
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+}
+
+model HRPolicy {
+  id            String   @id @default(cuid())
+  title         String
+  category      String
+  content       String
+  effectiveDate DateTime @default(now())
+}
+
+model Conversation {
+  id         String   @id @default(cuid())
+  employeeId String
+  messages  String
+  intent    String?
+  createdAt DateTime @default(now())
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+}
+
+model SupportTicket {
+  id          String   @id @default(cuid())
+  employeeId String
+  category   String
+  priority   String   @default("medium")
+  status     String   @default("open")
+  subject    String
+  description String
+  createdAt  DateTime @default(now())
+  resolvedAt DateTime?
+
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+}
